@@ -156,6 +156,141 @@
             color: var(--accent);
         }
 
+        /* Birthday easter egg */
+        .birthday-trigger {
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            position: relative;
+            user-select: none;
+        }
+        .birthday-trigger:hover {
+            color: var(--accent);
+        }
+        .birthday-trigger:hover .blink-cursor {
+            color: var(--accent);
+        }
+        .birthday-trigger:active {
+            transform: scale(0.95);
+        }
+
+        .blink-cursor {
+            display: inline-block;
+            color: var(--accent);
+            animation: cursorBlink 1s step-end infinite;
+            font-weight: 600;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .birthday-revealed {
+            display: inline-block;
+            animation: revealText 0.6s ease-out forwards;
+        }
+
+        @keyframes revealText {
+            0% { transform: scale(0.8); opacity: 0; filter: blur(4px); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0); }
+        }
+
+        .birthday-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            border-radius: 2px;
+        }
+
+        .birthday-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f472b6, #fb923c, #facc15, #4ade80, #60a5fa, #a78bfa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 10000;
+            pointer-events: none;
+            white-space: nowrap;
+            text-shadow: none;
+            animation: birthdayPop 2.5s ease-out forwards, rainbowShift 1.5s ease infinite;
+            filter: drop-shadow(0 0 30px rgba(251, 146, 60, 0.4));
+        }
+
+        @keyframes birthdayPop {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-10deg); opacity: 0; }
+            15% { transform: translate(-50%, -50%) scale(1.2) rotate(3deg); opacity: 1; }
+            25% { transform: translate(-50%, -50%) scale(0.95) rotate(-1deg); opacity: 1; }
+            35% { transform: translate(-50%, -50%) scale(1.05) rotate(1deg); opacity: 1; }
+            45% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0.8) rotate(0deg); opacity: 0; }
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            20% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+
+        @keyframes confettiBurst {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0); opacity: 1; }
+            10% { scale: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0); opacity: 0; }
+        }
+
+        .cake-emoji-float {
+            position: fixed;
+            font-size: 32px;
+            pointer-events: none;
+            z-index: 10001;
+            animation: emojiFloat 2s ease-out forwards;
+        }
+
+        @keyframes emojiFloat {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            20% { transform: translateY(-30px) scale(1.2) rotate(-10deg); opacity: 1; }
+            100% { transform: translateY(-150px) scale(0.5) rotate(20deg); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #facc15;
+            pointer-events: none;
+            z-index: 10001;
+            animation: sparkleAnim 0.8s ease-out forwards;
+            box-shadow: 0 0 6px 2px rgba(250, 204, 21, 0.6);
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+        }
+
         /* ─── BODY ─── */
         .body {
             display: grid;
@@ -494,6 +629,7 @@
             .contact-item:nth-child(3) { animation-delay: 0.6s; }
             .contact-item:nth-child(4) { animation-delay: 0.7s; }
             .contact-item:nth-child(5) { animation-delay: 0.8s; }
+            .contact-item:nth-child(6) { animation-delay: 0.9s; }
 
             .header-content {
                 animation: none;
@@ -630,7 +766,7 @@
                         <a href="https://maps.google.com/?q=Menton-Ring+2,+76532+Baden-Baden" target="_blank" class="contact-item"><span class="icon">&#128205;</span> Menton-Ring 2, 76532 Baden-Baden</a>
                         <a href="https://github.com/izarbeitarbeit-eng" target="_blank" class="contact-item"><span class="icon">&#127380;</span> github.com/izarbeitarbeit-eng</a>
                         <a href="https://www.youtube.com/playlist?list=PLPddQs6m5G38i-7M8a653iDV3gF71bGpP" target="_blank" class="contact-item"><span class="icon">&#9654;&#65039;</span> youtube.com/@shahistiAL</a>
-                        <span class="contact-item"><span class="icon">🎂</span> 02.04.1995</span>
+                        <span class="contact-item birthday-trigger" id="birthdayBtn"><span class="icon">🎂</span> <span id="birthdayText">02.04.199<span class="blink-cursor">_</span></span></span>
                     </div>
                 </div>
             </div>
@@ -887,5 +1023,147 @@
 
         <div class="footer-accent"></div>
     </div>
+
+    <script>
+    (function() {
+        const btn = document.getElementById('birthdayBtn');
+        let isAnimating = false;
+
+        const confettiColors = [
+            '#f472b6', '#fb923c', '#facc15', '#4ade80', '#60a5fa',
+            '#a78bfa', '#f87171', '#38bdf8', '#34d399', '#fbbf24'
+        ];
+
+        const emojis = ['🎂', '🎉', '🎈', '🎊', '🥳', '✨', '🎁', '🍰', '🕯️', '🎵'];
+
+        function createConfettiPiece(overlay, startX, startY, delay) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti';
+            const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            const shapes = ['50%', '2px', '0'];
+            piece.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
+            piece.style.background = color;
+            piece.style.left = startX + 'px';
+            piece.style.top = '-10px';
+            piece.style.width = (6 + Math.random() * 8) + 'px';
+            piece.style.height = (6 + Math.random() * 8) + 'px';
+            piece.style.animation = `confettiFall ${2 + Math.random() * 2}s ease-in ${delay}s forwards`;
+            piece.style.boxShadow = `0 0 4px ${color}`;
+            overlay.appendChild(piece);
+            return piece;
+        }
+
+        function createBurstPiece(overlay, x, y) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti';
+            const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 80 + Math.random() * 200;
+            piece.style.background = color;
+            piece.style.left = x + 'px';
+            piece.style.top = y + 'px';
+            piece.style.width = (4 + Math.random() * 8) + 'px';
+            piece.style.height = (4 + Math.random() * 6) + 'px';
+            piece.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+            piece.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+            piece.style.setProperty('--rot', (Math.random() * 1080 - 540) + 'deg');
+            piece.style.animation = `confettiBurst ${0.8 + Math.random() * 0.8}s ease-out forwards`;
+            piece.style.boxShadow = `0 0 4px ${color}`;
+            overlay.appendChild(piece);
+            return piece;
+        }
+
+        function createSparkles(container, x, y, count) {
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 30 + Math.random() * 60;
+                sparkle.style.setProperty('--sx', Math.cos(angle) * dist + 'px');
+                sparkle.style.setProperty('--sy', Math.sin(angle) * dist + 'px');
+                sparkle.style.animationDelay = (Math.random() * 0.3) + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function createFloatingEmoji(x, y) {
+            const emoji = document.createElement('div');
+            emoji.className = 'cake-emoji-float';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = (x - 16 + (Math.random() * 60 - 30)) + 'px';
+            emoji.style.top = (y - 16) + 'px';
+            emoji.style.animationDelay = (Math.random() * 0.5) + 's';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 2500);
+        }
+
+        const birthdayText = document.getElementById('birthdayText');
+        let revealed = false;
+
+        btn.addEventListener('click', function(e) {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const rect = btn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            // Reveal the text inline
+            if (!revealed) {
+                birthdayText.innerHTML = '<span class="birthday-revealed">Since \'95 🚀</span>';
+                revealed = true;
+            }
+
+            // Overlay for confetti
+            const overlay = document.createElement('div');
+            overlay.className = 'birthday-overlay';
+            document.body.appendChild(overlay);
+
+            // Sparkles from click point
+            createSparkles(overlay, btnCenterX, btnCenterY, 12);
+
+            // Burst from click point
+            for (let i = 0; i < 40; i++) {
+                createBurstPiece(overlay, btnCenterX, btnCenterY);
+            }
+
+            // Falling confetti rain
+            for (let i = 0; i < 80; i++) {
+                const x = Math.random() * window.innerWidth;
+                createConfettiPiece(overlay, x, 0, Math.random() * 1.5);
+            }
+
+            // Floating emojis from the button
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createFloatingEmoji(btnCenterX, btnCenterY), i * 150);
+            }
+
+            // Big center text
+            const text = document.createElement('div');
+            text.className = 'birthday-text';
+            text.textContent = 'Since \'95 🚀';
+            document.body.appendChild(text);
+
+            // Second burst wave
+            setTimeout(() => {
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                for (let i = 0; i < 50; i++) {
+                    createBurstPiece(overlay, cx, cy);
+                }
+                createSparkles(overlay, cx, cy, 15);
+            }, 400);
+
+            // Cleanup
+            setTimeout(() => {
+                overlay.remove();
+                text.remove();
+                isAnimating = false;
+            }, 4000);
+        });
+    })();
+    </script>
 </body>
 </html>
